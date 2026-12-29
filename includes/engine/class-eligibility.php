@@ -20,10 +20,12 @@ defined( 'ABSPATH' ) || exit;
 final class Recalcproof_Eligibility {
 
 	/**
-	 * Subscriptions minors with a passing integration run (Gate B, 2026-11-18).
-	 * Patch releases inside a tested minor pass; anything else is fenced.
+	 * Subscriptions minors with a passing integration run (Gate B, 2026-11-18;
+	 * 9.6.0 on 2026-12-29). Patch releases inside a tested minor pass; anything
+	 * else is fenced. A list, not a range: 9.5 has had no run, so it stays
+	 * fenced although 9.6 is inside.
 	 */
-	public const TESTED_MINORS = array( '9.3', '9.4' );
+	public const TESTED_MINORS = array( '9.3', '9.4', '9.6' );
 
 	/**
 	 * @return array{0:?Recalcproof_Decision,1:string} The refusal or null, and the gateway tier.

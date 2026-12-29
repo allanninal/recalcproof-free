@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -73,7 +73,8 @@ What follows is the paid edition, except where it says otherwise.
   renewals alone. Or set any subscription to keep its sign-up amounts.
 * **Says what the customer will pay.** The subscription screen and the
   customer's My Account page show the next renewal at today's rates, where it
-  will change.
+  will change, and so does WooCommerce Subscriptions' own reminder before an
+  automatic payment.
 * **Checks your shipping methods against checkout** (free too). "Test this method" prices
   a few of your subscriptions the way Recalcproof does and the way checkout
   does. If another plugin makes them disagree, that method is left alone.
@@ -159,8 +160,9 @@ changes get Preview until each passes its own test.
 
 == Installation ==
 
-1. Install and activate the plugin. WooCommerce Subscriptions 9.3 or 9.4 is
-   required.
+1. Install and activate the plugin. WooCommerce Subscriptions 9.3, 9.4 or 9.6 is
+   required. 9.5 has not been tested: on it, and on any version not listed,
+   recalculation is paused and renewals charge as WooCommerce Subscriptions would.
 2. Open **WooCommerce → Recalcproof**.
 
 The free edition is ready at once: press "Run a check now", or open the
@@ -268,6 +270,12 @@ Renewals are charged at the amounts stored on each subscription. Nothing needs
 undoing, because Recalcproof never changed a subscription.
 
 == Changelog ==
+
+= 1.2.1 =
+* Works with WooCommerce Subscriptions 9.6. With 1.2.0 on 9.6, recalculation was paused: every renewal charged its stored amount and the screens said the version had not been tested.
+* WooCommerce Subscriptions 9.6 names the amount in its automatic renewal and free trial reminders, and it is the subscription's stored amount. Where Recalcproof will recalculate the renewal, the paid edition adds a sentence to that reminder giving the amount at today's rates. It adds nothing where the stored amount is what will be charged.
+* Fixed: where the paid edition was about to hold a price rise the customer had not been told about, My Account could still show the next payment at the new price. It now shows no figure there.
+* Tested with WooCommerce Subscriptions 9.3, 9.4 and 9.6, on both order storage types. 9.5 has not been tested, so recalculation stays paused on it.
 
 = 1.2.0 =
 * Fixed: a first order that was a free trial, or discounted only at sign-up, is no longer treated as the earlier price. With customer notices for price changes on and Live, 1.1.0 could hold the first renewal after a free trial at 0.00 for a customer in a state with a notice rule. Baselines already taken from such an order are dropped.

@@ -3,7 +3,7 @@
 /**
  * Plugin Name:       Recalcproof Renewal Shipping and Tax for WooCommerce Subscriptions
  * Description:       Recalculates each automatic renewal at your current shipping and tax rates, just before the card is charged. Preview first, limits you set, every change logged.
- * Version:           1.2.0
+ * Version:           1.2.1
  * Plugin URI:        https://www.allanninal.dev/recalcproof/
  * Author:            Allan Ninal
  * Author URI:        https://allanninal.dev
@@ -67,7 +67,7 @@ if ( defined( 'RECALCPROOF_VERSION' ) ) {
     }
     return;
 }
-define( 'RECALCPROOF_VERSION', '1.2.0' );
+define( 'RECALCPROOF_VERSION', '1.2.1' );
 define( 'RECALCPROOF_FILE', __FILE__ );
 define( 'RECALCPROOF_PATH', plugin_dir_path( __FILE__ ) );
 /**
@@ -302,6 +302,8 @@ add_action( 'plugins_loaded', static function () : void {
         Recalcproof_Notices::boot();
         Recalcproof_Price_Notices::boot();
         Recalcproof_Price_Hold::boot();
+        // Outside is_admin() too: Subscriptions' reminders are sent from the queue.
+        Recalcproof_Reminder_Line::boot();
     }
     if ( is_admin() ) {
         require_once RECALCPROOF_PATH . 'includes/admin/class-admin.php';
