@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -270,6 +270,10 @@ Renewals are charged at the amounts stored on each subscription. Nothing needs
 undoing, because Recalcproof never changed a subscription.
 
 == Changelog ==
+
+= 1.2.2 =
+* Fixed: apostrophes were missing from plain-text emails. The "Next payment, at today's rates" row in WooCommerce Subscriptions' emails read "todays", and the paid edition's two customer notices dropped apostrophes from names, products and your own heading or added text ("O'Brien" arrived as "OBrien"). HTML emails were not affected.
+* Fixed: the PHP error log no longer fills with "Array to string conversion" warnings on renewals the paid edition has recalculated or held. Amounts and behaviour are unchanged.
 
 = 1.2.1 =
 * Works with WooCommerce Subscriptions 9.6. With 1.2.0 on 9.6, recalculation was paused: every renewal charged its stored amount and the screens said the version had not been tested.

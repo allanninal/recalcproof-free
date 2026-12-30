@@ -32,7 +32,7 @@ final class Recalcproof_Price_Reader {
 
 		// Shipping on a recalculated renewal is read from the subscription: that
 		// rise was Recalcproof's own, and is not the merchant's price.
-		$shipping = '' !== (string) $order->get_meta( Recalcproof_Environment_Reader::APPLIED_META ) ? $sub->get_shipping_total() : $order->get_shipping_total();
+		$shipping = Recalcproof_Environment_Reader::is_marked( $order->get_meta( Recalcproof_Environment_Reader::APPLIED_META ) ) ? $sub->get_shipping_total() : $order->get_shipping_total();
 		$paid     = $order->get_date_paid();
 
 		return self::make(

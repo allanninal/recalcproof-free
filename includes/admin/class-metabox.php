@@ -176,6 +176,6 @@ class Recalcproof_Metabox {
 	public static function recalculable( WC_Order $order ): bool {
 		return function_exists( 'wcs_order_contains_renewal' ) && wcs_order_contains_renewal( $order )
 			&& $order->has_status( 'pending' ) && ! $order->is_paid() && '' === (string) $order->get_transaction_id()
-			&& '' === (string) $order->get_meta( Recalcproof_Environment_Reader::APPLIED_META );
+			&& ! Recalcproof_Environment_Reader::is_marked( $order->get_meta( Recalcproof_Environment_Reader::APPLIED_META ) );
 	}
 }

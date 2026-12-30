@@ -21,6 +21,17 @@ final class Recalcproof_Environment_Reader {
 	/** Set on a renewal order the paid edition recalculated. */
 	public const APPLIED_META = '_recalcproof_applied';
 
+	/**
+	 * Whether a marker meta on a renewal order is set, given what get_meta()
+	 * answered. The paid edition stores an array, which must not be cast to a
+	 * string to ask; '' is what get_meta() answers when there is none.
+	 *
+	 * @param mixed $meta
+	 */
+	public static function is_marked( $meta ): bool {
+		return is_array( $meta ) || '' !== (string) $meta;
+	}
+
 	/** Class or function => the name shown on the Compatibility tab. */
 	private const TAX_SERVICES = array(
 		'WC_AvaTax_Loader'              => 'AvaTax',
